@@ -16,7 +16,5 @@ Global
 		{0231B05F-9C10-4805-A6D6-E8D2AB110065}.Release|Any CPU.Build.0 = Release|Any CPU
 		{8A1729D5-D63F-42E7-A019-B80BDE2C5216}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{8A1729D5-D63F-42E7-A019-B80BDE2C5216}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8A1729D5-D63F-42E7-A019-B80BDE2C5216}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8A1729D5-D63F-42E7-A019-B80BDE2C5216}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

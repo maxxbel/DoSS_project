@@ -12,73 +12,85 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.IdentityModel.Tokens;
 
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddControllers().AddJsonOptions(options =>
+class Project
 {
-    options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
-});
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+    static void Main(string[] args)
+    {
+
+
+        var builder = WebApplication.CreateBuilder(args);
+
+        builder.Services.AddControllers().AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.Converters.Add(
+                new System.Text.Json.Serialization.JsonStringEnumConverter());
+        });
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
 
 // Auth
-var jwtSection = builder.Configuration.GetSection("Jwt");
-var jwtSecret = jwtSection["Secret"] ?? throw new InvalidOperationException("JWT:Secret is not configured.");
-var jwtIssuer = jwtSection["Issuer"] ?? "DocumentReviewApi";
-var jwtAudience = jwtSection["Audience"] ?? "DocumentReviewApiClients";
-var jwtExpiryMinutes = int.Parse(jwtSection["ExpiryMinutes"] ?? "60");
+        var jwtSection = builder.Configuration.GetSection("Jwt");
+        var jwtSecret = jwtSection["Secret"] ?? throw new InvalidOperationException("JWT:Secret is not configured.");
+        var jwtIssuer = jwtSection["Issuer"] ?? "DocumentReviewApi";
+        var jwtAudience = jwtSection["Audience"] ?? "DocumentReviewApiClients";
+        var jwtExpiryMinutes = int.Parse(jwtSection["ExpiryMinutes"] ?? "60");
 
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
+        builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = !string.IsNullOrEmpty(jwtIssuer),
+                    ValidIssuer = jwtIssuer,
+                    ValidateAudience = !string.IsNullOrEmpty(jwtAudience),
+                    ValidAudience = jwtAudience,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
+                    ClockSkew = TimeSpan.FromMinutes(1)
+                };
+            });
+
+        builder.Services.AddAuthorization(options =>
         {
-            ValidateIssuer = !string.IsNullOrEmpty(jwtIssuer),
-            ValidIssuer = jwtIssuer,
-            ValidateAudience = !string.IsNullOrEmpty(jwtAudience),
-            ValidAudience = jwtAudience,
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
-            ClockSkew = TimeSpan.FromMinutes(1)
-        };
-    });
-
-builder.Services.AddAuthorization(options =>
-{
-    options.FallbackPolicy = new AuthorizationPolicyBuilder()
-        .RequireAuthenticatedUser()
-        .Build();
-});
+            options.FallbackPolicy = new AuthorizationPolicyBuilder()
+                .RequireAuthenticatedUser()
+                .Build();
+        });
 
 // database 
-builder.Services.AddDbContext<DatabaseContext>(options =>
-{
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=database.db");
-});
+        builder.Services.AddDbContext<DatabaseContext>(options =>
+        {
+            options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection") ??
+                              "Data Source=database.db");
+        });
 
 // services
-builder.Services.AddSingleton<ITokenService>(new JwtService(jwtIssuer, jwtSecret, jwtAudience, jwtExpiryMinutes));
-builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IRequestManagementService, RequestManagementService>();
-builder.Services.AddScoped<IUserManagementService, UserManagementService>();
+        builder.Services.AddSingleton<ITokenService>(
+            new JwtService(jwtIssuer, jwtSecret, jwtAudience, jwtExpiryMinutes));
+        builder.Services.AddScoped<IAuthService, AuthService>();
+        builder.Services.AddScoped<IRequestManagementService, RequestManagementService>();
+        builder.Services.AddScoped<IUserManagementService, UserManagementService>();
 
-var app = builder.Build();
+        var app = builder.Build();
 
-app.UseMiddleware<ExceptionHandlingMiddleware>();
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-    db.Database.EnsureCreated();
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+            db.Database.EnsureCreated();
+        }
+
+        app.UseSwagger();
+        app.UseSwaggerUI();
+
+        app.UseAuthentication();
+        app.UseAuthorization();
+
+        app.MapControllers();
+
+        app.Run();
+
+    }
 }
-
-app.UseSwagger();
-app.UseSwaggerUI();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();

@@ -5,6 +5,7 @@ using DocReview.Infrastructure.UserManagement;
 using DocReview.Models.Auth;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Xunit;
 
 namespace DocTesting;
 
