@@ -14,6 +14,7 @@
         "outputPath": "/Users/br3nd4nt/DoSS_project/DocReview/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
+          "/Users/br3nd4nt/DoSS_project/NuGet.Config",
           "/Users/br3nd4nt/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
