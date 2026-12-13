@@ -61,6 +61,18 @@
     {
       "code": "NU1903",
       "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "/Users/br3nd4nt/DoSS_project/DocReview/DocReview.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/br3nd4nt/DoSS_project/DocReview/DocReview.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
       "message": "Package 'Microsoft.OpenApi' 2.3.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
       "projectPath": "/Users/br3nd4nt/DoSS_project/DocReview/DocReview.csproj",
       "warningLevel": 1,
