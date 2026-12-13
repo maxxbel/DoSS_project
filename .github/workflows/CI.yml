@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: 
+      - main
+      - feat/*
+  pull_request:
+    branches: 
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: xunit-cli for testing
+        run: dotnet tool install --global xunit-cli
+
+      - name: Restore
+        run: dotnet restore DocReview.sln
+
+      - name: Build
+        run: dotnet build DocReview.sln --no-restore --configuration Release
+
+      # `dotnet test` hangs for some reason so i have to come up with this workaround
+      - name: Run unit tests
+        run: $HOME/.dotnet/tools/xunit DocTesting/bin/Release/net10.0/DocTesting.dll
+      
