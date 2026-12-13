@@ -61,4 +61,18 @@ public class JwtService: ITokenService
         
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+
+    public ClaimsPrincipal? ValidateToken(string token)
+    {
+        try
+        {
+            var handler = new JwtSecurityTokenHandler();
+            var principal = handler.ValidateToken(token, _tokenValidationParameters, out _);
+            return principal;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 }

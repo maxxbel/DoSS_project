@@ -16,7 +16,7 @@ public class AuthService : IAuthService
         "[0-9]", // digit
         "[A-Z]", // lowercase
         "[a-z]", // uppercase 
-        "[!@#$%^&*()_-+=\\]" // special character
+        "[!@#$%^&*()_+-=]" // special character
     };
 
     public AuthService(DatabaseContext db, ITokenService tokenService)
