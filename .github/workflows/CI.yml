@@ -24,6 +24,9 @@ jobs:
       - name: xunit-cli for testing
         run: dotnet tool install --global xunit-cli
 
+      - name: Test xunit cli
+        run: which xunit && ls $HOME -lha
+
       - name: Restore
         run: dotnet restore DocReview.sln
 
@@ -32,4 +35,4 @@ jobs:
 
       # `dotnet test` hangs for some reason so i have to come up with this workaround
       - name: Run unit tests
-        run: $HOME/.dotnet/tools/xunit DocTesting/bin/Release/net10.0/DocTesting.dll
+        run: xunit DocTesting/bin/Release/net10.0/DocTesting.dll
