@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DocReview")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4f0cd25163d78625e1dfddda21f1288ea5d3c598")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de164ef0a41cd76f6acd16819a2c24b687a4ef10")]
 [assembly: System.Reflection.AssemblyProductAttribute("DocReview")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DocReview")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
